@@ -1,5 +1,5 @@
 package br.com.alura.screenmatch.service;
 
 public interface IConverteDados {
-    <T> T buscaDdos(String json, Class<T> classe);
+    <T> T buscaDados(String json, Class<T> classe);
 }

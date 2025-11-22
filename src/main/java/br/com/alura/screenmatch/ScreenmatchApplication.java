@@ -1,5 +1,6 @@
 package br.com.alura.screenmatch;
 
+import br.com.alura.screenmatch.model.DadosEpisodio;
 import br.com.alura.screenmatch.model.DadosSerie;
 import br.com.alura.screenmatch.service.ConsumoApi;
 import br.com.alura.screenmatch.service.ConverteDados;
@@ -18,10 +19,17 @@ public class ScreenmatchApplication implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         var consumoApi = new ConsumoApi();
-        var json = consumoApi.obterDados("http://www.omdbapi.com/?t=supernatural&apikey=410352f3");
+        var json = consumoApi.obterDados("http://www.omdbapi.com/?t=supernatural&episode=1&apikey=410352f3");
         System.out.println(json);
+
         ConverteDados conversor = new ConverteDados();
-        DadosSerie dados = conversor.buscaDdos(json, DadosSerie.class);
+
+        DadosSerie dados = conversor.buscaDados(json, DadosSerie.class);
         System.out.println(dados);
+
+        var json1 = consumoApi.obterDados("http://www.omdbapi.com/?t=supernatural&Season=1&Episode=2&apikey=410352f3");
+        DadosEpisodio dadosEpisodio = conversor.buscaDados(json1, DadosEpisodio.class);
+        System.out.println(dadosEpisodio);
+
     }
 }
